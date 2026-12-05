@@ -34,7 +34,7 @@ const JSON_LD = {
 export default async function Home() {
   const [stars, scoutCount] = await Promise.all([getRepoStars(), getScoutCount()]);
   return (
-    <div className="relative min-h-screen overflow-x-hidden text-ink">
+    <div className="relative min-h-svh overflow-x-hidden text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <Background />
       <AppShell stars={stars} scoutCount={scoutCount} />
