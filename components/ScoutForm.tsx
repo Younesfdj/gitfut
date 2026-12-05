@@ -30,16 +30,16 @@ export default function ScoutForm({
   };
 
   return (
-    <div className="min-w-0 flex-1">
+    <div className="home-form min-w-0 flex-1">
       {/* mascot — the brand face on the hero */}
-      <div className="mb-1 -ml-2 max-[860px]:mx-auto max-[860px]:flex max-[860px]:justify-center">
+      <div className="home-mascot mb-1 -ml-2 max-[860px]:mx-auto max-[860px]:flex max-[860px]:justify-center">
         <Mascot size={150} />
       </div>
 
       {/* crossover "fixture" tag — the dev world (mono GITHUB) versus the
           tournament (broadcast WORLD CUP 26), joined by the × the concept implies.
           No status-pill or pulsing dot — the type carries it. */}
-      <div className="mb-[18px] inline-flex items-center gap-[9px] rounded-[8px] border border-white/[0.08] bg-white/[0.025] px-[12px] py-[6px] max-[860px]:mx-auto">
+      <div className="home-fixture mb-[18px] inline-flex items-center gap-[9px] rounded-[8px] border border-white/[0.08] bg-white/[0.025] px-[12px] py-[6px] max-[860px]:mx-auto">
         <span className="font-mono text-[10.5px] font-semibold tracking-[.18em] text-ink-soft">
           GITHUB
         </span>
@@ -100,7 +100,7 @@ export default function ScoutForm({
         </div>
       )}
 
-      <div className="mt-[14px] text-[13px] text-ink-mute">
+      <div className="home-examples mt-[14px] text-[13px] text-ink-mute">
         try{" "}
         <button
           type="button"
@@ -122,7 +122,7 @@ export default function ScoutForm({
 
       {/* live tally — a broadcast-style scoreboard count; the number is the
           social proof, so it leads in the display face with tabular figures. */}
-      <div className="mt-[20px] flex flex-wrap items-center gap-x-[14px] gap-y-[10px] max-[860px]:justify-center">
+      <div className="home-proof mt-[20px] flex flex-wrap items-center gap-x-[14px] gap-y-[10px] max-[860px]:justify-center">
         {scoutCount != null && (
           <>
             <span className="inline-flex items-baseline gap-[9px]">

@@ -43,6 +43,19 @@ npm test          # vitest unit tests (in tests/)
 - **Tests** live in `tests/` (vitest). Please add or adjust tests for scoring, parsing, or any pure logic you touch.
 - **Types** are strict — the build fails on type errors.
 
+### Homepage layout checks
+
+`npm run test:layout` uses the existing Playwright dependency to check the real
+homepage components in Chromium at 32 desktop, tablet and phone viewport sizes,
+including wide windows with limited height, plus four entrance-animation checks.
+It checks page dimensions plus visible content bounds, so hiding overflow cannot
+make an oversized layout pass. These checks render the components with the actual
+page wrapper, background, stylesheet, bundled display font and local artwork; they do not start Next.js or
+call GitHub or Redis. External avatar requests are blocked.
+
+Chromium must be installed for Playwright (`npx playwright install chromium`).
+Keep `npm test` for the unit suite, which does not require a browser.
+
 ## Conventions
 
 - **Commits**: [Conventional Commits](https://www.conventionalcommits.org) — e.g. `feat(scoring): …`, `fix(og): …`, `docs: …`.

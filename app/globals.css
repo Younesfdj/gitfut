@@ -80,6 +80,177 @@
   }
 }
 
+/* Home keeps the form, sample fan and footer within the available viewport.
+   Content may still grow for zoom/accessibility instead of being clipped. */
+.home-screen {
+  min-height: 100svh;
+  --home-card-width: clamp(110px, min(18vw, 30svh), 184px);
+}
+
+.home-content {
+  gap: clamp(24px, 5vw, 72px);
+  padding: 60px clamp(22px, 5vw, 56px) 20px;
+}
+
+.home-footer {
+  padding: 12px 64px 20px;
+}
+
+.home-mascot img {
+  width: clamp(48px, calc(32svh - 120px), 150px) !important;
+  height: auto !important;
+}
+
+.home-card-stage {
+  height: calc(var(--home-card-width) * 1.8 + 30px);
+}
+
+.home-fan-card {
+  width: var(--home-card-width);
+}
+
+/* Browser chrome, split windows and zoom can leave a wide display quite short. */
+@media (min-width: 861px) and (min-height: 501px) and (max-height: 600px) {
+  .home-content {
+    padding-top: 48px;
+    padding-bottom: 12px;
+  }
+
+  .home-footer {
+    padding-block: 10px;
+  }
+}
+
+@media (max-width: 860px) and (min-height: 501px) {
+  .home-screen {
+    --home-card-width: clamp(72px, min(26vw, calc(30svh - 100px)), 156px);
+  }
+
+  .home-content {
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(4px, 1svh, 12px);
+    padding: 44px 20px 0;
+    text-align: center;
+  }
+
+  .home-form,
+  .home-card-fan {
+    flex: none;
+    width: 100%;
+  }
+
+  .home-card-fan > [aria-hidden] {
+    display: none;
+  }
+
+  .home-card-fan {
+    /* Leave room for the fixed support controls along the right edge. */
+    padding-right: 40px;
+  }
+
+  .home-mascot img {
+    width: clamp(36px, calc(14svh - 40px), 100px) !important;
+  }
+
+  .home-fixture {
+    margin-bottom: 8px;
+    padding-block: 4px;
+  }
+
+  .home-form h1 {
+    font-size: clamp(42px, 8svh, 72px);
+    margin-bottom: 8px;
+  }
+
+  .home-form p {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .home-form form {
+    flex-wrap: nowrap;
+  }
+
+  .home-form form > div {
+    min-width: 0;
+  }
+
+  .home-form input,
+  .home-form button[type="submit"] {
+    height: 48px;
+  }
+
+  .home-form input {
+    padding-left: 16px;
+  }
+
+  .home-form button[type="submit"] {
+    padding-inline: 16px;
+  }
+
+  .home-examples {
+    margin-top: 8px;
+  }
+
+  .home-proof {
+    margin-top: 10px;
+  }
+
+  .home-footer {
+    padding-block: 10px;
+  }
+}
+
+/* A landscape phone has room for columns, even below the usual breakpoint. */
+@media (max-height: 500px) and (min-width: 500px) {
+  .home-screen {
+    --home-card-width: clamp(60px, min(16vw, 26svh), 128px);
+  }
+  .home-content {
+    gap: 20px;
+    padding-top: 32px;
+    padding-bottom: 0;
+    text-align: left;
+  }
+
+  .home-form { flex: 1.2; }
+  .home-mascot { margin: 0; justify-content: flex-start; }
+  .home-mascot img { width: 24px !important; }
+  .home-fixture { margin-bottom: 6px; padding-block: 3px; }
+  .home-form h1 { font-size: 40px; margin-bottom: 8px; }
+  .home-form p { font-size: 13px; margin-bottom: 10px; }
+  .home-form form { flex-wrap: nowrap; }
+  .home-form form > div { min-width: 0; }
+  .home-form input { padding-left: 16px; }
+  .home-form input, .home-form button[type="submit"] { height: 44px; }
+  .home-form button[type="submit"] { padding-inline: 16px; }
+  .home-examples { margin-top: 8px; font-size: 11px; }
+  .home-proof { margin-top: 10px; justify-content: flex-start; }
+  .home-footer { padding-block: 10px; }
+
+  .home-screen ~ a {
+    bottom: 12px;
+    right: 14px;
+    width: 44px;
+    justify-content: center;
+    gap: 0;
+    padding-inline: 0;
+  }
+
+  .home-screen ~ a[aria-label="Buy me a coffee"] {
+    right: 68px;
+  }
+
+  .home-screen ~ a > span:last-child {
+    display: none;
+  }
+
+  .home-footer {
+    padding-right: 128px;
+  }
+}
+
 /* ---- background flood ---- */
 @keyframes flood {
   0% {

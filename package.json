@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:layout": "vitest run --config vitest.layout.config.ts"
   },
   "dependencies": {
     "@sentry/nextjs": "^10.69.0",

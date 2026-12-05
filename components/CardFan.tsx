@@ -5,8 +5,8 @@ import type { Card } from "@/lib/scoring/types";
 import PlayerCard from "./PlayerCard";
 
 const ANGLE = 7;
-const SPREAD_CLOSED = 88;
-const SPREAD_OPEN = 124;
+const SPREAD_CLOSED = 0.48;
+const SPREAD_OPEN = 0.67;
 
 interface Props {
   cards: Card[];
@@ -19,7 +19,7 @@ export default function CardFan({ cards, onPick }: Props) {
   const center = (cards.length - 1) / 2;
 
   return (
-    <div className="relative flex min-w-0 flex-[1.12] items-center justify-center">
+    <div className="home-card-fan relative flex min-w-0 flex-[1.12] items-center justify-center">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 flex items-center justify-center max-[860px]:hidden"
@@ -38,14 +38,14 @@ export default function CardFan({ cards, onPick }: Props) {
           setOpen(false);
           setHover(null);
         }}
-        className="relative h-[360px] w-[min(600px,98%)] max-[860px]:flex max-[860px]:h-auto max-[860px]:w-full max-[860px]:flex-col max-[860px]:items-center max-[860px]:gap-[18px]"
+        className="home-card-stage relative w-full"
       >
         {cards.map((card, i) => {
           const off = i - center;
           const hovered = hover === i;
           const rot = open ? 0 : off * ANGLE;
           const tx = (open ? SPREAD_OPEN : SPREAD_CLOSED) * off;
-          const ty = hovered ? -36 : open ? -4 : Math.abs(off) * 14;
+          const ty = hovered ? -0.19 : open ? -0.02 : Math.abs(off) * 0.076;
           const sc = hovered ? 1.05 : 1;
           return (
             <div
@@ -56,9 +56,9 @@ export default function CardFan({ cards, onPick }: Props) {
                 setOpen(true);
               }}
               onMouseLeave={() => setHover(null)}
-              className="absolute left-1/2 top-[18px] w-[184px] origin-bottom cursor-pointer transition-transform duration-[450ms] ease-[cubic-bezier(.2,.8,.2,1)] max-[860px]:static max-[860px]:w-[min(230px,66vw)] max-[860px]:!transform-none max-[860px]:!z-auto"
+              className="home-fan-card absolute left-1/2 top-[18px] origin-bottom cursor-pointer transition-transform duration-[450ms] ease-[cubic-bezier(.2,.8,.2,1)]"
               style={{
-                transform: `translateX(-50%) translate(${tx}px, ${ty}px) rotate(${rot}deg) scale(${sc})`,
+                transform: `translateX(-50%) translate(calc(var(--home-card-width) * ${tx}), calc(var(--home-card-width) * ${ty})) rotate(${rot}deg) scale(${sc})`,
                 zIndex: hovered ? 60 : 40 - i * 5,
               }}
             >

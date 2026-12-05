@@ -38,6 +38,11 @@ Your card lives at a URL. Drop it in your profile README, your portfolio, anywhe
 
 ## ⚙️ &nbsp;How the scouting works
 
+The home screen adapts its spacing and sample-card fan to the viewport, keeping
+the scouting form, examples and footer visible on desktop, tablet and phone.
+For local development and the viewport regression checks, see
+[CONTRIBUTING.md](./CONTRIBUTING.md#homepage-layout-checks).
+
 Six signals from a live GitHub profile, each mapped to a football stat — read straight from GitHub's GraphQL API. No surveys, no self-reporting. Just the commits.
 
 | | Stat | Scouted from |
